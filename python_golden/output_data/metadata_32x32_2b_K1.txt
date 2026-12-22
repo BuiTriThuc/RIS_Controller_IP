@@ -1,0 +1,14 @@
+=== RIS GOLDEN MODEL METADATA (32x32_2b_K1) ===
+ROWS=32, COLS=32, PHASE_BITS=2, NUM_LANES=1
+TOTAL_BITS=2048, LANE_BITS=2048, CODEBOOK_DEPTH=64
+BRAM_LINES=64 (addr = pattern_id * 1 + lane_idx)
+
+Kiểm tra nhóm Delta Benchmark (so với Pattern 52 làm mốc):
+  Pattern 52 -> 52 | Dirty lanes:  0/ 1 (  0.00%) | lane_dirty_mask = 0x0
+  Pattern 52 -> 53 | Dirty lanes:  0/ 1 (  0.00%) | lane_dirty_mask = 0x0
+  Pattern 52 -> 54 | Dirty lanes:  1/ 1 (100.00%) | lane_dirty_mask = 0x1
+  Pattern 52 -> 55 | Dirty lanes:  1/ 1 (100.00%) | lane_dirty_mask = 0x1
+  Pattern 52 -> 56 | Dirty lanes:  1/ 1 (100.00%) | lane_dirty_mask = 0x1
+  Pattern 52 -> 57 | Dirty lanes:  1/ 1 (100.00%) | lane_dirty_mask = 0x1
+  Pattern 52 -> 58 | Dirty lanes:  1/ 1 (100.00%) | lane_dirty_mask = 0x1
+  Pattern 52 -> 59 | Dirty lanes:  1/ 1 (100.00%) | lane_dirty_mask = 0x1
