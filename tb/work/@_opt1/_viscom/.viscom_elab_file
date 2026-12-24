@@ -1,0 +1,1 @@
+C:/Software/Quartus/questa_fse/win64/VisualizerRls/bin/viscom.exe -nolock -quiet -jmem_size 934320 work.tb_ris_ctrl_top -quiet -auto_acc_if_foreign -work work +acc -allow_unnamed -o _opt1 -id 1-0897987a7b01-6b2d2b55-2e6-3138 +__betafsm

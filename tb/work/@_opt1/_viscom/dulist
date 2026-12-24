@@ -1,0 +1,8 @@
+1 11 host_if_spi 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 0 0 442 0
+1 12 codebook_mem 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 131072 0 1024 0
+1 14 delta_detector 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 0 0 434 0
+1 8 main_fsm 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 0 0 216 0
+1 13 clk_gate_ctrl 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 0 0 115 0
+1 18 parallel_serial_tx 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 131072 0 1062 0
+1 12 ris_ctrl_top 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 0 0 304 0
+1 15 tb_ris_ctrl_top 4 fast 46 D:/CaoHoc/LuanVanThs/RIS_Controller_IP/tb/work 0 0 311296 0 2103 0
