@@ -2,10 +2,11 @@
 
 // ============================================================================
 // Module      : parallel_serial_tx
-// Description : Khoi phat song song - noi tiep phan tang dieu khien mang RIS
-//               Ho tro tham so hoa K kenh (NUM_LANES), L bit/kenh (LANE_BITS),
-//               Delta Update (ngat sclk + Clock Enable kenh khong doi) va
-//               chot dong bo chong nhieu (Double Buffering Latch).
+// Description : Khoi phat song song - noi tiep phan tang dieu khien mang RIS.
+//               Ho tro Clock Gating 2 tang chuan FPGA:
+//                 - Tang vi mo (Macro) : chan clk_en tu clk_gate_ctrl (LAB CE)
+//                 - Tang vi mo (Micro) : mat na lane_dirty[k] rieng tung kenh
+//               Ket hop chot dong bo chong nhieu (Double Buffering Latch).
 // Target FPGA : Altera/Intel Cyclone V (DE1-SoC / DE10-Standard)
 // ============================================================================
 module parallel_serial_tx #(
@@ -14,6 +15,7 @@ module parallel_serial_tx #(
 )(
     input  wire                              clk,
     input  wire                              rst_n,
+    input  wire                              clk_en,          // Macro Clock Enable (tu clk_gate_ctrl)
     input  wire                              en_delta_update, // 1: Bat Delta Update, 0: Cap nhat toan bo
     input  wire                              tx_start,        // Xung 1 chu ky kich hoat phat du lieu
     input  wire [NUM_LANES-1:0]              lane_dirty,      // Mat na kenh co thay doi pha (1 = doi)
@@ -25,12 +27,10 @@ module parallel_serial_tx #(
     output reg                               tx_done          // Xung 1 chu ky bao hoan tat
 );
 
-    // Do rong bo dem bit cho tung kenh
     localparam integer CNT_W = (LANE_BITS > 1) ? $clog2(LANE_BITS) : 1;
     localparam [CNT_W-1:0] LAST_BIT = LANE_BITS - 1;
     localparam [CNT_W-1:0] CNT_ONE  = {{(CNT_W-1){1'b0}}, 1'b1};
 
-    // Cac trang thai cua FSM dieu khien dich - chot
     localparam [2:0] S_IDLE       = 3'd0;
     localparam [2:0] S_SHIFT_LOW  = 3'd1;
     localparam [2:0] S_SHIFT_HIGH = 3'd2;
@@ -41,11 +41,9 @@ module parallel_serial_tx #(
     reg [CNT_W-1:0]     bit_cnt;
     reg [NUM_LANES-1:0] dirty_mask;
 
-    // Mat na thuc te ap dung tuy theo che do Delta Update
     wire [NUM_LANES-1:0] eff_dirty;
     assign eff_dirty = en_delta_update ? lane_dirty : {NUM_LANES{1'b1}};
 
-    // Tin hieu Clock Enable chung cho cac khoi thanh ghi dich
     wire load_pulse  = (state == S_IDLE) && tx_start && (|eff_dirty);
     wire shift_pulse = (state == S_SHIFT_HIGH) && (bit_cnt != LAST_BIT);
 
@@ -62,8 +60,7 @@ module parallel_serial_tx #(
             sclk_out   <= {NUM_LANES{1'b0}};
             latch_out  <= 1'b0;
             tx_done    <= 1'b0;
-        end else begin
-            // Mac dinh xoa xung 1 chu ky
+        end else if (clk_en) begin
             tx_done   <= 1'b0;
             latch_out <= 1'b0;
 
@@ -76,7 +73,6 @@ module parallel_serial_tx #(
                             dirty_mask <= eff_dirty;
                             state      <= S_SHIFT_LOW;
                         end else begin
-                            // Khong co kenh nao doi trang thai -> bo qua dich & chot
                             dirty_mask <= {NUM_LANES{1'b0}};
                             tx_done    <= 1'b1;
                             state      <= S_DONE;
@@ -85,16 +81,13 @@ module parallel_serial_tx #(
                 end
 
                 S_SHIFT_LOW: begin
-                    // Du lieu sdata_out da on dinh suot 1 chu ky -> nang canh len sclk_out
                     sclk_out <= dirty_mask;
                     state    <= S_SHIFT_HIGH;
                 end
 
                 S_SHIFT_HIGH: begin
-                    // Ket thuc chu ky muc cao -> ha sclk_out ve 0
                     sclk_out <= {NUM_LANES{1'b0}};
                     if (bit_cnt == LAST_BIT) begin
-                        // Da dich du LANE_BITS bit -> phat xung chot dong bo
                         latch_out <= 1'b1;
                         state     <= S_LATCH;
                     end else begin
@@ -104,7 +97,6 @@ module parallel_serial_tx #(
                 end
 
                 S_LATCH: begin
-                    // Ket thuc xung latch_out (rong 1 chu ky clk) -> bao hoan tat
                     tx_done <= 1'b1;
                     state   <= S_DONE;
                 end
@@ -121,7 +113,7 @@ module parallel_serial_tx #(
     end
 
     // ------------------------------------------------------------------------
-    // K bo thanh ghi dich song song co Clock Enable doc lap theo tung kenh
+    // K bo thanh ghi dich song song: Clock Gating 2 tang (clk_en & dirty_mask)
     // ------------------------------------------------------------------------
     genvar k;
     generate
@@ -131,14 +123,15 @@ module parallel_serial_tx #(
             always @(posedge clk or negedge rst_n) begin
                 if (!rst_n) begin
                     shift_reg <= {LANE_BITS{1'b0}};
-                end else if (load_pulse && eff_dirty[k]) begin
-                    shift_reg <= tx_data_in[k*LANE_BITS +: LANE_BITS];
-                end else if (shift_pulse && dirty_mask[k]) begin
-                    shift_reg <= {shift_reg[LANE_BITS-2:0], 1'b0};
+                end else if (clk_en) begin
+                    if (load_pulse && eff_dirty[k]) begin
+                        shift_reg <= tx_data_in[k*LANE_BITS +: LANE_BITS];
+                    end else if (shift_pulse && dirty_mask[k]) begin
+                        shift_reg <= {shift_reg[LANE_BITS-2:0], 1'b0};
+                    end
                 end
             end
 
-            // Ngo ra noi truc tiep tu Flip-Flop MSB -> khong sinh glitch
             assign sdata_out[k] = shift_reg[LANE_BITS-1];
         end
     endgenerate

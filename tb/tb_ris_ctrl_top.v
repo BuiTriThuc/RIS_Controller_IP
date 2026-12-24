@@ -94,12 +94,12 @@ module tb_ris_ctrl_top;
     end
 
     // Dem so xung clock da cong hoa (u_dut.clk_tx) de kiem chung Clock Gating
-    always @(posedge u_dut.clk_tx or posedge cnt_clr) begin
-        if (cnt_clr)
-            gclk_tx_cnt <= 0;
-        else
-            gclk_tx_cnt <= gclk_tx_cnt + 1;
-    end
+   always @(posedge clk or posedge cnt_clr) begin
+     if (cnt_clr)
+         gclk_tx_cnt <= 0;
+     else if (u_dut.clk_tx_en)
+         gclk_tx_cnt <= gclk_tx_cnt + 1;
+ end
 
     // Mo hinh 16 thanh ghi dich + chot PIN diode ben ngoai
     genvar g;

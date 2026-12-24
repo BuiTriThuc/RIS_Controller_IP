@@ -1,0 +1,781 @@
+Analysis & Synthesis report for ris_ctrl_top
+Thu Dec 24 21:52:43 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. State Machine - |ris_ctrl_top|parallel_serial_tx:u_tx|state
+ 10. State Machine - |ris_ctrl_top|main_fsm:u_main_fsm|state
+ 11. State Machine - |ris_ctrl_top|host_if_spi:u_host_spi|state
+ 12. Registers Removed During Synthesis
+ 13. General Register Statistics
+ 14. Inverted Register Statistics
+ 15. Registers Packed Into Inferred Megafunctions
+ 16. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 17. Source assignments for codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0|altsyncram_vtu1:auto_generated
+ 18. Parameter Settings for User Entity Instance: Top-level Entity: |ris_ctrl_top
+ 19. Parameter Settings for User Entity Instance: host_if_spi:u_host_spi
+ 20. Parameter Settings for User Entity Instance: codebook_mem:u_codebook_mem
+ 21. Parameter Settings for User Entity Instance: delta_detector:u_delta_detector
+ 22. Parameter Settings for User Entity Instance: main_fsm:u_main_fsm
+ 23. Parameter Settings for User Entity Instance: clk_gate_ctrl:u_clk_gate
+ 24. Parameter Settings for User Entity Instance: parallel_serial_tx:u_tx
+ 25. Parameter Settings for Inferred Entity Instance: codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0
+ 26. altsyncram Parameter Settings by Entity Instance
+ 27. Port Connectivity Checks: "parallel_serial_tx:u_tx"
+ 28. Port Connectivity Checks: "clk_gate_ctrl:u_clk_gate"
+ 29. Port Connectivity Checks: "main_fsm:u_main_fsm"
+ 30. Port Connectivity Checks: "delta_detector:u_delta_detector"
+ 31. Port Connectivity Checks: "codebook_mem:u_codebook_mem"
+ 32. Port Connectivity Checks: "host_if_spi:u_host_spi"
+ 33. Post-Synthesis Netlist Statistics for Top Partition
+ 34. Elapsed Time Per Partition
+ 35. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Thu Dec 24 21:52:43 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; ris_ctrl_top                                    ;
+; Top-level Entity Name           ; ris_ctrl_top                                    ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 993                                             ;
+; Total pins                      ; 51                                              ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 16,384                                          ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSXFC6D6F31C6     ;                    ;
+; Top-level entity name                                                           ; ris_ctrl_top       ; ris_ctrl_top       ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                   ;
++---------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                  ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                                     ; Library ;
++---------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------+---------+
+; ../rtl/ris_ctrl_top.v                             ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v                                        ;         ;
+; ../rtl/parallel_serial_tx.v                       ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/parallel_serial_tx.v                                  ;         ;
+; ../rtl/main_fsm.v                                 ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/main_fsm.v                                            ;         ;
+; ../rtl/host_if_spi.v                              ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/host_if_spi.v                                         ;         ;
+; ../rtl/delta_detector.v                           ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/delta_detector.v                                      ;         ;
+; ../rtl/codebook_mem.v                             ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/codebook_mem.v                                        ;         ;
+; ../rtl/clk_gate_ctrl.v                            ; yes             ; User Verilog HDL File                                 ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/clk_gate_ctrl.v                                       ;         ;
+; altsyncram.tdf                                    ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/altsyncram.tdf                               ;         ;
+; stratix_ram_block.inc                             ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/stratix_ram_block.inc                        ;         ;
+; lpm_mux.inc                                       ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/lpm_mux.inc                                  ;         ;
+; lpm_decode.inc                                    ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/lpm_decode.inc                               ;         ;
+; aglobal251.inc                                    ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/aglobal251.inc                               ;         ;
+; a_rdenreg.inc                                     ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/a_rdenreg.inc                                ;         ;
+; altrom.inc                                        ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/altrom.inc                                   ;         ;
+; altram.inc                                        ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/altram.inc                                   ;         ;
+; altdpram.inc                                      ; yes             ; Megafunction                                          ; c:/software/quartus/quartus/libraries/megafunctions/altdpram.inc                                 ;         ;
+; db/altsyncram_vtu1.tdf                            ; yes             ; Auto-Generated Megafunction                           ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/quartus/db/altsyncram_vtu1.tdf                            ;         ;
+; db/ris_ctrl_top.ram0_codebook_mem_d77a9ba.hdl.mif ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; D:/CaoHoc/LuanVanThs/RIS_Controller_IP/quartus/db/ris_ctrl_top.ram0_codebook_mem_d77a9ba.hdl.mif ;         ;
++---------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 589       ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 369       ;
+;     -- 7 input functions                    ; 0         ;
+;     -- 6 input functions                    ; 152       ;
+;     -- 5 input functions                    ; 64        ;
+;     -- 4 input functions                    ; 67        ;
+;     -- <=3 input functions                  ; 86        ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 993       ;
+;                                             ;           ;
+; I/O pins                                    ; 51        ;
+; Total MLAB memory bits                      ; 0         ;
+; Total block memory bits                     ; 16384     ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 1009      ;
+; Total fan-out                               ; 6591      ;
+; Average fan-out                             ; 4.45      ;
++---------------------------------------------+-----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                       ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------+--------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                              ; Entity Name        ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------+--------------------+--------------+
+; |ris_ctrl_top                             ; 369 (9)             ; 993 (4)                   ; 16384             ; 0          ; 51   ; 0            ; |ris_ctrl_top                                                                                    ; ris_ctrl_top       ; work         ;
+;    |clk_gate_ctrl:u_clk_gate|             ; 1 (1)               ; 3 (3)                     ; 0                 ; 0          ; 0    ; 0            ; |ris_ctrl_top|clk_gate_ctrl:u_clk_gate                                                           ; clk_gate_ctrl      ; work         ;
+;    |codebook_mem:u_codebook_mem|          ; 71 (71)             ; 529 (529)                 ; 16384             ; 0          ; 0    ; 0            ; |ris_ctrl_top|codebook_mem:u_codebook_mem                                                        ; codebook_mem       ; work         ;
+;       |altsyncram:cb_ram_rtl_0|           ; 0 (0)               ; 0 (0)                     ; 16384             ; 0          ; 0    ; 0            ; |ris_ctrl_top|codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0                                ; altsyncram         ; work         ;
+;          |altsyncram_vtu1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 16384             ; 0          ; 0    ; 0            ; |ris_ctrl_top|codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0|altsyncram_vtu1:auto_generated ; altsyncram_vtu1    ; work         ;
+;    |delta_detector:u_delta_detector|      ; 116 (116)           ; 18 (18)                   ; 0                 ; 0          ; 0    ; 0            ; |ris_ctrl_top|delta_detector:u_delta_detector                                                    ; delta_detector     ; work         ;
+;    |host_if_spi:u_host_spi|               ; 44 (44)             ; 104 (104)                 ; 0                 ; 0          ; 0    ; 0            ; |ris_ctrl_top|host_if_spi:u_host_spi                                                             ; host_if_spi        ; work         ;
+;    |main_fsm:u_main_fsm|                  ; 15 (15)             ; 36 (36)                   ; 0                 ; 0          ; 0    ; 0            ; |ris_ctrl_top|main_fsm:u_main_fsm                                                                ; main_fsm           ; work         ;
+;    |parallel_serial_tx:u_tx|              ; 113 (113)           ; 299 (299)                 ; 0                 ; 0          ; 0    ; 0            ; |ris_ctrl_top|parallel_serial_tx:u_tx                                                            ; parallel_serial_tx ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------+--------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                                      ;
++-----------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+-------+---------------------------------------------------+
+; Name                                                                                          ; Type       ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF                                               ;
++-----------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+-------+---------------------------------------------------+
+; codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0|altsyncram_vtu1:auto_generated|ALTSYNCRAM ; M10K block ; Simple Dual Port ; 1024         ; 16           ; 1024         ; 16           ; 16384 ; db/ris_ctrl_top.ram0_codebook_mem_d77a9ba.hdl.mif ;
++-----------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+-------+---------------------------------------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------+
+; State Machine - |ris_ctrl_top|parallel_serial_tx:u_tx|state                                               ;
++--------------------+---------------+--------------------+-------------------+--------------+--------------+
+; Name               ; state.S_LATCH ; state.S_SHIFT_HIGH ; state.S_SHIFT_LOW ; state.S_IDLE ; state.S_DONE ;
++--------------------+---------------+--------------------+-------------------+--------------+--------------+
+; state.S_IDLE       ; 0             ; 0                  ; 0                 ; 0            ; 0            ;
+; state.S_SHIFT_LOW  ; 0             ; 0                  ; 1                 ; 1            ; 0            ;
+; state.S_SHIFT_HIGH ; 0             ; 1                  ; 0                 ; 1            ; 0            ;
+; state.S_LATCH      ; 1             ; 0                  ; 0                 ; 1            ; 0            ;
+; state.S_DONE       ; 0             ; 0                  ; 0                 ; 1            ; 1            ;
++--------------------+---------------+--------------------+-------------------+--------------+--------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |ris_ctrl_top|main_fsm:u_main_fsm|state                                                                            ;
++-----------------+--------------+----------------+---------------+-----------------+-----------------+---------------+--------------+
+; Name            ; state.S_DONE ; state.S_COMMIT ; state.S_SHIFT ; state.S_TX_WAKE ; state.S_COMPARE ; state.S_FETCH ; state.S_IDLE ;
++-----------------+--------------+----------------+---------------+-----------------+-----------------+---------------+--------------+
+; state.S_IDLE    ; 0            ; 0              ; 0             ; 0               ; 0               ; 0             ; 0            ;
+; state.S_FETCH   ; 0            ; 0              ; 0             ; 0               ; 0               ; 1             ; 1            ;
+; state.S_COMPARE ; 0            ; 0              ; 0             ; 0               ; 1               ; 0             ; 1            ;
+; state.S_TX_WAKE ; 0            ; 0              ; 0             ; 1               ; 0               ; 0             ; 1            ;
+; state.S_SHIFT   ; 0            ; 0              ; 1             ; 0               ; 0               ; 0             ; 1            ;
+; state.S_COMMIT  ; 0            ; 1              ; 0             ; 0               ; 0               ; 0             ; 1            ;
+; state.S_DONE    ; 1            ; 0              ; 0             ; 0               ; 0               ; 0             ; 1            ;
++-----------------+--------------+----------------+---------------+-----------------+-----------------+---------------+--------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------------+
+; State Machine - |ris_ctrl_top|host_if_spi:u_host_spi|state                                             ;
++-----------------------+-----------------------+----------------------+------------------+--------------+
+; Name                  ; state.ST_WAIT_CS_HIGH ; state.ST_DIRECT_TRIG ; state.ST_PAYLOAD ; state.ST_CMD ;
++-----------------------+-----------------------+----------------------+------------------+--------------+
+; state.ST_CMD          ; 0                     ; 0                    ; 0                ; 0            ;
+; state.ST_PAYLOAD      ; 0                     ; 0                    ; 1                ; 1            ;
+; state.ST_DIRECT_TRIG  ; 0                     ; 1                    ; 0                ; 1            ;
+; state.ST_WAIT_CS_HIGH ; 1                     ; 0                    ; 0                ; 1            ;
++-----------------------+-----------------------+----------------------+------------------+--------------+
+
+
++-------------------------------------------------------------------+
+; Registers Removed During Synthesis                                ;
++----------------------------------------------+--------------------+
+; Register name                                ; Reason for Removal ;
++----------------------------------------------+--------------------+
+; parallel_serial_tx:u_tx|state~7              ; Lost fanout        ;
+; parallel_serial_tx:u_tx|state~8              ; Lost fanout        ;
+; main_fsm:u_main_fsm|state~4                  ; Lost fanout        ;
+; main_fsm:u_main_fsm|state~5                  ; Lost fanout        ;
+; main_fsm:u_main_fsm|state~6                  ; Lost fanout        ;
+; host_if_spi:u_host_spi|state~8               ; Lost fanout        ;
+; host_if_spi:u_host_spi|state~9               ; Lost fanout        ;
+; host_if_spi:u_host_spi|state.ST_WAIT_CS_HIGH ; Lost fanout        ;
+; Total Number of Removed Registers = 8        ;                    ;
++----------------------------------------------+--------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 993   ;
+; Number of registers using Synchronous Clear  ; 5     ;
+; Number of registers using Synchronous Load   ; 243   ;
+; Number of registers using Asynchronous Clear ; 993   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 952   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; main_fsm:u_main_fsm|oe_n               ; 1       ;
+; reg_spi_delta                          ; 35      ;
+; reg_spi_oe_en                          ; 1       ;
+; host_if_spi:u_host_spi|spi_cfg_delta   ; 1       ;
+; reg_spi_clkgate                        ; 1       ;
+; host_if_spi:u_host_spi|spi_cfg_oe_en   ; 1       ;
+; host_if_spi:u_host_spi|csn_sync[1]     ; 24      ;
+; host_if_spi:u_host_spi|spi_cfg_clkgate ; 1       ;
+; host_if_spi:u_host_spi|csn_sync[0]     ; 1       ;
+; Total number of inverted registers = 9 ;         ;
++----------------------------------------+---------+
+
+
++-------------------------------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                                                    ;
++-----------------------------------------------+------------------------------------------+------+
+; Register Name                                 ; Megafunction                             ; Type ;
++-----------------------------------------------+------------------------------------------+------+
+; codebook_mem:u_codebook_mem|cb_rd_data[0..15] ; codebook_mem:u_codebook_mem|cb_ram_rtl_0 ; RAM  ;
++-----------------------------------------------+------------------------------------------+------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[0].shift_reg[13]  ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[1].shift_reg[13]  ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[2].shift_reg[5]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[3].shift_reg[2]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[4].shift_reg[6]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[5].shift_reg[4]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[6].shift_reg[3]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[7].shift_reg[14]  ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[8].shift_reg[2]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[9].shift_reg[2]   ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[10].shift_reg[5]  ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[11].shift_reg[10] ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[12].shift_reg[10] ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[13].shift_reg[10] ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[14].shift_reg[10] ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |ris_ctrl_top|parallel_serial_tx:u_tx|gen_lane[15].shift_reg[5]  ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |ris_ctrl_top|codebook_mem:u_codebook_mem|rd_cnt[0]              ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |ris_ctrl_top|host_if_spi:u_host_spi|cmd_bit_cnt[0]              ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |ris_ctrl_top|host_if_spi:u_host_spi|cb_wr_en                    ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |ris_ctrl_top|host_if_spi:u_host_spi|pbit_cnt[0]                 ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |ris_ctrl_top|host_if_spi:u_host_spi|lane_cnt[3]                 ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |ris_ctrl_top|main_fsm:u_main_fsm|Selector2                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Source assignments for codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0|altsyncram_vtu1:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                          ;
++---------------------------------+--------------------+------+---------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                           ;
++---------------------------------+--------------------+------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |ris_ctrl_top             ;
++----------------+--------------------------------------------------------+----------------+
+; Parameter Name ; Value                                                  ; Type           ;
++----------------+--------------------------------------------------------+----------------+
+; ROWS           ; 16                                                     ; Signed Integer ;
+; COLS           ; 16                                                     ; Signed Integer ;
+; PHASE_BITS     ; 1                                                      ; Signed Integer ;
+; NUM_LANES      ; 16                                                     ; Signed Integer ;
+; CODEBOOK_DEPTH ; 64                                                     ; Signed Integer ;
+; INIT_FILE      ; ../python_golden/output_data/codebook_16x16_1b_K16.hex ; String         ;
+; PID_W          ; 6                                                      ; Signed Integer ;
++----------------+--------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: host_if_spi:u_host_spi ;
++----------------+-------+--------------------------------------------+
+; Parameter Name ; Value ; Type                                       ;
++----------------+-------+--------------------------------------------+
+; NUM_LANES      ; 16    ; Signed Integer                             ;
+; LANE_BITS      ; 16    ; Signed Integer                             ;
+; CODEBOOK_DEPTH ; 64    ; Signed Integer                             ;
+; PID_W          ; 6     ; Signed Integer                             ;
+; LANE_IDX_W     ; 4     ; Signed Integer                             ;
++----------------+-------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: codebook_mem:u_codebook_mem                 ;
++----------------+--------------------------------------------------------+----------------+
+; Parameter Name ; Value                                                  ; Type           ;
++----------------+--------------------------------------------------------+----------------+
+; NUM_LANES      ; 16                                                     ; Signed Integer ;
+; LANE_BITS      ; 16                                                     ; Signed Integer ;
+; CODEBOOK_DEPTH ; 64                                                     ; Signed Integer ;
+; INIT_FILE      ; ../python_golden/output_data/codebook_16x16_1b_K16.hex ; String         ;
+; PID_W          ; 6                                                      ; Signed Integer ;
+; LANE_IDX_W     ; 4                                                      ; Signed Integer ;
++----------------+--------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: delta_detector:u_delta_detector ;
++----------------+-------+-----------------------------------------------------+
+; Parameter Name ; Value ; Type                                                ;
++----------------+-------+-----------------------------------------------------+
+; NUM_LANES      ; 16    ; Signed Integer                                      ;
+; LANE_BITS      ; 16    ; Signed Integer                                      ;
+; CNT_W          ; 5     ; Signed Integer                                      ;
++----------------+-------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: main_fsm:u_main_fsm ;
++----------------+-------+-----------------------------------------+
+; Parameter Name ; Value ; Type                                    ;
++----------------+-------+-----------------------------------------+
+; NUM_LANES      ; 16    ; Signed Integer                          ;
+; CODEBOOK_DEPTH ; 64    ; Signed Integer                          ;
+; PID_W          ; 6     ; Signed Integer                          ;
++----------------+-------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: clk_gate_ctrl:u_clk_gate ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; HOLD_CYCLES    ; 2     ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: parallel_serial_tx:u_tx ;
++----------------+-------+---------------------------------------------+
+; Parameter Name ; Value ; Type                                        ;
++----------------+-------+---------------------------------------------+
+; NUM_LANES      ; 16    ; Signed Integer                              ;
+; LANE_BITS      ; 16    ; Signed Integer                              ;
++----------------+-------+---------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0    ;
++------------------------------------+---------------------------------------------------+----------------+
+; Parameter Name                     ; Value                                             ; Type           ;
++------------------------------------+---------------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                                 ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                                ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                               ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                                ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                               ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                                 ; Untyped        ;
+; OPERATION_MODE                     ; DUAL_PORT                                         ; Untyped        ;
+; WIDTH_A                            ; 16                                                ; Untyped        ;
+; WIDTHAD_A                          ; 10                                                ; Untyped        ;
+; NUMWORDS_A                         ; 1024                                              ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                      ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                              ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                              ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                              ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                              ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                              ; Untyped        ;
+; WIDTH_B                            ; 16                                                ; Untyped        ;
+; WIDTHAD_B                          ; 10                                                ; Untyped        ;
+; NUMWORDS_B                         ; 1024                                              ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                            ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                            ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                            ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK0                                            ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                      ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                            ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                              ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                              ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                              ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                              ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                              ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                              ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                                 ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                                 ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; M10K                                              ; Untyped        ;
+; BYTE_SIZE                          ; 8                                                 ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                          ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                              ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                              ; Untyped        ;
+; INIT_FILE                          ; db/ris_ctrl_top.ram0_codebook_mem_d77a9ba.hdl.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                            ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                                 ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                            ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                            ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                            ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                            ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                   ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                   ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                             ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                             ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                                 ; Untyped        ;
+; DEVICE_FAMILY                      ; Cyclone V                                         ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_vtu1                                   ; Untyped        ;
++------------------------------------+---------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                ;
++-------------------------------------------+-----------------------------------------------------+
+; Name                                      ; Value                                               ;
++-------------------------------------------+-----------------------------------------------------+
+; Number of entity instances                ; 1                                                   ;
+; Entity Instance                           ; codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                           ;
+;     -- WIDTH_A                            ; 16                                                  ;
+;     -- NUMWORDS_A                         ; 1024                                                ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                        ;
+;     -- WIDTH_B                            ; 16                                                  ;
+;     -- NUMWORDS_B                         ; 1024                                                ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                              ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                        ;
+;     -- RAM_BLOCK_TYPE                     ; M10K                                                ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                            ;
++-------------------------------------------+-----------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "parallel_serial_tx:u_tx"                                                               ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; tx_busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "clk_gate_ctrl:u_clk_gate"                                                                 ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; clk_active ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "main_fsm:u_main_fsm"                                                                     ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; fsm_state ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "delta_detector:u_delta_detector"                                                           ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                             ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; dirty_count ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "codebook_mem:u_codebook_mem"                                                              ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; fetch_busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "host_if_spi:u_host_spi"                                                                   ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; cb_wr_done ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; spi_busy   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 993                         ;
+;     CLR               ; 35                          ;
+;     CLR SCLR          ; 3                           ;
+;     CLR SCLR SLD      ; 1                           ;
+;     CLR SLD           ; 2                           ;
+;     ENA CLR           ; 711                         ;
+;     ENA CLR SCLR      ; 1                           ;
+;     ENA CLR SLD       ; 240                         ;
+; arriav_lcell_comb     ; 370                         ;
+;     normal            ; 370                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 5                           ;
+;         2 data inputs ; 30                          ;
+;         3 data inputs ; 51                          ;
+;         4 data inputs ; 67                          ;
+;         5 data inputs ; 64                          ;
+;         6 data inputs ; 152                         ;
+; boundary_port         ; 51                          ;
+; stratixv_ram_block    ; 16                          ;
+;                       ;                             ;
+; Max LUT depth         ; 4.00                        ;
+; Average LUT depth     ; 2.32                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Thu Dec 24 21:52:31 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off ris_ctrl_proj -c ris_ctrl_top
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/ris_ctrl_top.v
+    Info (12023): Found entity 1: ris_ctrl_top File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 15
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/parallel_serial_tx.v
+    Info (12023): Found entity 1: parallel_serial_tx File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/parallel_serial_tx.v Line: 12
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/main_fsm.v
+    Info (12023): Found entity 1: main_fsm File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/main_fsm.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/host_if_spi.v
+    Info (12023): Found entity 1: host_if_spi File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/host_if_spi.v Line: 13
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/delta_detector.v
+    Info (12023): Found entity 1: delta_detector File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/delta_detector.v Line: 10
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/codebook_mem.v
+    Info (12023): Found entity 1: codebook_mem File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/codebook_mem.v Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /caohoc/luanvanths/ris_controller_ip/rtl/clk_gate_ctrl.v
+    Info (12023): Found entity 1: clk_gate_ctrl File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/clk_gate_ctrl.v Line: 9
+Warning (10236): Verilog HDL Implicit Net warning at ris_ctrl_top.v(250): created implicit net for "clk_tx_en" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 250
+Info (12127): Elaborating entity "ris_ctrl_top" for the top level hierarchy
+Info (12128): Elaborating entity "host_if_spi" for hierarchy "host_if_spi:u_host_spi" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 160
+Warning (10230): Verilog HDL assignment warning at host_if_spi.v(65): truncated value with size 32 to match size of target (4) File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/host_if_spi.v Line: 65
+Warning (10230): Verilog HDL assignment warning at host_if_spi.v(67): truncated value with size 32 to match size of target (4) File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/host_if_spi.v Line: 67
+Info (10264): Verilog HDL Case Statement information at host_if_spi.v(153): all case item expressions in this case statement are onehot File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/host_if_spi.v Line: 153
+Info (12128): Elaborating entity "codebook_mem" for hierarchy "codebook_mem:u_codebook_mem" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 188
+Warning (10230): Verilog HDL assignment warning at codebook_mem.v(50): truncated value with size 32 to match size of target (4) File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/codebook_mem.v Line: 50
+Warning (10240): Verilog HDL Always Construct warning at codebook_mem.v(100): inferring latch(es) for variable "i", which holds its previous value in one or more paths through the always construct File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/codebook_mem.v Line: 100
+Info (12128): Elaborating entity "delta_detector" for hierarchy "delta_detector:u_delta_detector" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 207
+Info (12128): Elaborating entity "main_fsm" for hierarchy "main_fsm:u_main_fsm" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 238
+Info (12128): Elaborating entity "clk_gate_ctrl" for hierarchy "clk_gate_ctrl:u_clk_gate" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 252
+Info (12128): Elaborating entity "parallel_serial_tx" for hierarchy "parallel_serial_tx:u_tx" File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/ris_ctrl_top.v Line: 273
+Warning (10230): Verilog HDL assignment warning at parallel_serial_tx.v(31): truncated value with size 32 to match size of target (4) File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/rtl/parallel_serial_tx.v Line: 31
+Info (19000): Inferred 1 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "codebook_mem:u_codebook_mem|cb_ram_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 16
+        Info (286033): Parameter WIDTHAD_A set to 10
+        Info (286033): Parameter NUMWORDS_A set to 1024
+        Info (286033): Parameter WIDTH_B set to 16
+        Info (286033): Parameter WIDTHAD_B set to 10
+        Info (286033): Parameter NUMWORDS_B set to 1024
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M10K
+        Info (286033): Parameter INIT_FILE set to db/ris_ctrl_top.ram0_codebook_mem_d77a9ba.hdl.mif
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+Info (12130): Elaborated megafunction instantiation "codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0"
+Info (12133): Instantiated megafunction "codebook_mem:u_codebook_mem|altsyncram:cb_ram_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "16"
+    Info (12134): Parameter "WIDTHAD_A" = "10"
+    Info (12134): Parameter "NUMWORDS_A" = "1024"
+    Info (12134): Parameter "WIDTH_B" = "16"
+    Info (12134): Parameter "WIDTHAD_B" = "10"
+    Info (12134): Parameter "NUMWORDS_B" = "1024"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "RAM_BLOCK_TYPE" = "M10K"
+    Info (12134): Parameter "INIT_FILE" = "db/ris_ctrl_top.ram0_codebook_mem_d77a9ba.hdl.mif"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_vtu1.tdf
+    Info (12023): Found entity 1: altsyncram_vtu1 File: D:/CaoHoc/LuanVanThs/RIS_Controller_IP/quartus/db/altsyncram_vtu1.tdf Line: 28
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 8 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 1346 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 36 output pins
+    Info (21061): Implemented 1279 logic cells
+    Info (21064): Implemented 16 RAM segments
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 7 warnings
+    Info: Peak virtual memory: 4895 megabytes
+    Info: Processing ended: Thu Dec 24 21:52:43 2026
+    Info: Elapsed time: 00:00:12
+    Info: Total CPU time (on all processors): 00:00:26
+
+

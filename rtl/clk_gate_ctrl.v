@@ -2,24 +2,21 @@
 
 // ============================================================================
 // Module      : clk_gate_ctrl
-// Description : Khoi dieu khien Clock Gating chong nhieu (glitch-free) cho
-//               khoi truyen dan parallel_serial_tx.
-//               - Khi tong hop tren Quartus (Cyclone V): dung truc tiep khoi
-//                 phan cung cyclonev_clkena (dong bo canh xuong).
-//               - Khi mo phong tren Questa: dung mo hinh hanh vi tuong duong.
+// Description : Khoi quan ly Clock Gating chuan FPGA Cyclone V (su dung chan
+//               LAB-wide Clock Enable dong bo tren cung 1 cay xung toan cuc
+//               de triet tieu clock skew va vi pham Hold Time).
 // ============================================================================
 module clk_gate_ctrl #(
-    parameter integer HOLD_CYCLES = 2   // So chu ky giu clock sau khi clk_req ha ve 0
+    parameter integer HOLD_CYCLES = 2   // So chu ky giu enable sau khi clk_req ha ve 0
 )(
     input  wire clk_in,                 // Xung nhip he thong goc (50 MHz)
     input  wire rst_n,                  // Reset tich cuc muc thap
-    input  wire en_clk_gating,          // 1: Bat Clock Gating, 0: Luon cap xung (Baseline)
-    input  wire clk_req,                // Yeu cau cap xung tu main_fsm
-    output wire clk_out,                // Xung nhip da cong hoa cap cho parallel_serial_tx
-    output wire clk_active              // Tin hieu giam sat trang thai cho phep clock
+    input  wire en_clk_gating,          // 1: Bat Clock Gating, 0: Luon cho phep (Baseline)
+    input  wire clk_req,                // Yeu cau kich hoat tu main_fsm
+    output reg  clk_en_out,             // Tin hieu Clock Enable dong bo (chot FF, 0 glitch)
+    output wire clk_active              // Tin hieu giam sat trang thai hoat dong
 );
 
-    // Thanh ghi duoi (tail hold) dam bao khoi con kip quay ve S_IDLE truoc khi tat xung
     wire hold_active;
 
     generate
@@ -44,34 +41,15 @@ module clk_gate_ctrl #(
         end
     endgenerate
 
-    // Tin hieu cho phep hieu dung truoc khi dua vao phan tu chot canh xuong
-    wire ena_eff = (!en_clk_gating) || clk_req || hold_active;
-
-`ifdef ALTERA_RESERVED_QIS
-    // Khoi phan cung Global Clock Control Block chuyen dung cua Intel Cyclone V
-    wire ena_out_unused;
-    cyclonev_clkena #(
-        .clock_type            ("Global Clock"),
-        .ena_register_mode     ("falling edge"),
-        .ena_register_power_up ("low")
-    ) u_cyclonev_clkena (
-        .inclk  (clk_in),
-        .ena    (ena_eff),
-        .enaout (ena_out_unused),
-        .outclk (clk_out)
-    );
-    assign clk_active = ena_eff;
-`else
-    // Mo hinh hanh vi dong bo canh xuong (chong glitch, khop cyclonev_clkena)
-    reg ena_latched;
-    initial ena_latched = 1'b0;
-
-    always @(negedge clk_in) begin
-        ena_latched <= ena_eff;
+    // Chot ngo ra bang Flip-Flop de toi uu do tre fanout toi mang LAB Clock Enable
+    always @(posedge clk_in or negedge rst_n) begin
+        if (!rst_n) begin
+            clk_en_out <= 1'b0;
+        end else begin
+            clk_en_out <= (!en_clk_gating) || clk_req || hold_active;
+        end
     end
 
-    assign clk_out    = clk_in & ena_latched;
-    assign clk_active = ena_latched;
-`endif
+    assign clk_active = clk_en_out;
 
 endmodule

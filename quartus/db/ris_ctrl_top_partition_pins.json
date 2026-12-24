@@ -1,0 +1,213 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "sdata_out[0]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[1]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[2]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[3]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[4]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[5]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[6]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[7]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[8]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[9]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[10]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[11]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[12]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[13]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[14]",
+					"strict" : false
+				},
+				{
+					"name" : "sdata_out[15]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[0]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[1]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[2]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[3]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[4]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[5]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[6]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[7]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[8]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[9]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[10]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[11]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[12]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[13]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[14]",
+					"strict" : false
+				},
+				{
+					"name" : "sclk_out[15]",
+					"strict" : false
+				},
+				{
+					"name" : "latch_out",
+					"strict" : false
+				},
+				{
+					"name" : "oe_n",
+					"strict" : false
+				},
+				{
+					"name" : "busy",
+					"strict" : false
+				},
+				{
+					"name" : "done",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "rst_n",
+					"strict" : false
+				},
+				{
+					"name" : "en_delta_update",
+					"strict" : false
+				},
+				{
+					"name" : "cfg_start",
+					"strict" : false
+				},
+				{
+					"name" : "en_clk_gating",
+					"strict" : false
+				},
+				{
+					"name" : "cfg_mode",
+					"strict" : false
+				},
+				{
+					"name" : "spi_sclk",
+					"strict" : false
+				},
+				{
+					"name" : "spi_cs_n",
+					"strict" : false
+				},
+				{
+					"name" : "pattern_id[0]",
+					"strict" : false
+				},
+				{
+					"name" : "pattern_id[1]",
+					"strict" : false
+				},
+				{
+					"name" : "pattern_id[2]",
+					"strict" : false
+				},
+				{
+					"name" : "pattern_id[3]",
+					"strict" : false
+				},
+				{
+					"name" : "pattern_id[4]",
+					"strict" : false
+				},
+				{
+					"name" : "pattern_id[5]",
+					"strict" : false
+				},
+				{
+					"name" : "spi_mosi",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

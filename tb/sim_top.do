@@ -37,8 +37,7 @@ add wave -radix unsigned /tb_ris_ctrl_top/u_dut/fsm_state
 add wave -radix hex      /tb_ris_ctrl_top/u_dut/lane_dirty
 add wave -radix unsigned /tb_ris_ctrl_top/u_dut/dirty_count
 add wave -radix binary   /tb_ris_ctrl_top/u_dut/tx_clk_req
-add wave -radix binary   /tb_ris_ctrl_top/u_dut/clk_tx
-
+add wave -radix binary   /tb_ris_ctrl_top/u_dut/clk_tx_en
 add wave -divider "RIS External Bus (16 Lanes)"
 add wave -radix hex      /tb_ris_ctrl_top/sdata_out
 add wave -radix hex      /tb_ris_ctrl_top/sclk_out

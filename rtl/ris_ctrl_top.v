@@ -237,8 +237,8 @@ module ris_ctrl_top #(
         .fsm_state        (fsm_state)
     );
 
-    // ------------------------------------------------------------------------
-    // 7. Khoi 5: Bo cong hoa xung nhip (Clock Gating Controller)
+   // ------------------------------------------------------------------------
+    // 7. Khoi 5: Bo dieu khien Clock Gating (LAB-wide Clock Enable)
     // ------------------------------------------------------------------------
     clk_gate_ctrl #(
         .HOLD_CYCLES (2)
@@ -247,19 +247,20 @@ module ris_ctrl_top #(
         .rst_n         (rst_n),
         .en_clk_gating (eff_en_clkgate),
         .clk_req       (tx_clk_req),
-        .clk_out       (clk_tx),
+        .clk_en_out    (clk_tx_en),
         .clk_active    (clk_tx_active)
     );
 
     // ------------------------------------------------------------------------
-    // 8. Khoi 6: Khoi phat song song - noi tiep phan tang (Chay tren clk_tx)
+    // 8. Khoi 6: Khoi phat song song - noi tiep phan tang (Chung 1 Global Clk)
     // ------------------------------------------------------------------------
     parallel_serial_tx #(
         .NUM_LANES (NUM_LANES),
         .LANE_BITS (LANE_BITS)
     ) u_tx (
-        .clk             (clk_tx),
+        .clk             (clk),
         .rst_n           (rst_n),
+        .clk_en          (clk_tx_en),
         .en_delta_update (eff_en_delta),
         .tx_start        (tx_start),
         .lane_dirty      (lane_dirty),
@@ -270,5 +271,4 @@ module ris_ctrl_top #(
         .tx_busy         (tx_busy),
         .tx_done         (tx_done)
     );
-
 endmodule
